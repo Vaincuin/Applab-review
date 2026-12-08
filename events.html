@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Upcoming local and online AI app builder events hosted by AppLab members.">
 <title>Events | AppLab</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,77 +15,125 @@
 <span class="logo-text">AppLab</span>
 </a>
 <ul class="nav-links">
-<li><a href="index.html" class="active">Home</a></li>
-<li><a href="events.html">Events</a></li>
+<li><a href="index.html">Home</a></li>
+<li><a href="events.html" class="active" aria-current="page">Events</a></li>
 <li><a href="courses.html">Courses</a></li>
 <li><a href="index.html#join" class="btn-primary">Join Discord</a></li>
+<li>
+<button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">
+                       Dark Mode
+</button>
+</li>
 </ul>
 </nav>
 </header>
 <main>
 <section>
 <h2>Upcoming Community Events</h2>
-<p>Browse upcoming local meetups hosted by AppLab members, or submit your own event below.</p>
+<p class="section-intro">Join a meetup near you or submit your own local session below. All community events are free to attend.</p>
 <div class="calendar-placeholder" id="event-list">
 <div class="event-item">
 <h3>AI Model Showcase (Global Online)</h3>
-<p><strong>Date:</strong> 2026-11-28 | <strong>Host:</strong> AppLab Core Team</p>
+<p><strong>Date:</strong> 2026-12-12 &bull; <strong>Location:</strong> Online (Discord Stage) &bull; <strong>Host:</strong> AppLab Core Team</p>
 </div>
 <div class="event-item">
 <h3>Local AI Builder Meetup — Szczecin</h3>
-<p><strong>Date:</strong> 2026-12-02 | <strong>Host:</strong> Community Members</p>
+<p><strong>Date:</strong> 2026-12-18 &bull; <strong>Location:</strong> Szczecin, Poland (Technopark Pomerania) &bull; <strong>Host:</strong> Community Chapter</p>
 </div>
 </div>
 </section>
 <section id="submit-event">
-<h2>Host a Local Event (Exports CSV Record)</h2>
-<p>Fill out the form below to register an event announcement and download the CSV log.</p>
+<h2>Host a Local Event</h2>
+<div class="info-banner" style="margin-bottom: 1.5rem;">
+<p><strong>Hosting Rules:</strong> Events must focus on building apps with AI, remain free for AppLab members, and list a valid city from our supported chapter list (or <em>Online</em>). In this static prototype, submitting generates an instant page preview and downloads a local CSV backup record.</p>
+</div>
 <form id="eventForm" class="lab-form">
-<label for="organizer">Organizer Name</label>
-<input type="text" id="organizer" name="organizer" required placeholder="e.g., Alex Mercer">
-<label for="email">Contact Email</label>
+<label for="organizer">Organizer Name *</label>
+<input type="text" id="organizer" name="organizer" required minlength="2" placeholder="e.g., Alex Mercer">
+<label for="email">Contact Email *</label>
 <input type="email" id="email" name="email" required placeholder="e.g., alex.mercer@applab.club">
-<label for="title">Event Title</label>
-<input type="text" id="title" name="title" required placeholder="e.g., AI Prompting Workshop">
-<label for="city">City / Location</label>
-<input type="text" id="city" name="city" required placeholder="e.g., Warsaw">
-<label for="date">Event Date</label>
+<label for="title">Event Title *</label>
+<input type="text" id="title" name="title" required minlength="3" placeholder="e.g., AI Prompting Workshop">
+<label for="city">City / Location (Select from list) *</label>
+<input list="supported-cities" id="city" name="city" required placeholder="Start typing (e.g., Warsaw, Szczecin, Łódź, Online)">
+<datalist id="supported-cities">
+<option value="Warsaw">
+<option value="Szczecin">
+<option value="Kraków">
+<option value="Wrocław">
+<option value="Gdańsk">
+<option value="Poznań">
+<option value="Łódź">
+<option value="Katowice">
+<option value="Online">
+</datalist>
+<small id="cityError" class="field-error" aria-live="polite"></small>
+<label for="date">Event Date *</label>
 <input type="date" id="date" name="date" required>
 <button type="submit" class="btn-primary">Submit Event &amp; Download CSV</button>
 </form>
-<p id="statusMessage" role="status" style="margin-top: 1rem; font-weight: bold;"></p>
+<div id="statusMessage" class="status-banner" role="status" aria-live="polite" hidden></div>
 </section>
 </main>
 <footer>
-<p class="footer-meta">&copy; 2026 AppLab (applab.club) | Version 1.0</p>
+<div class="footer-inner">
+<p>Contact: <a href="mailto:hello@applab.club" class="footer-link">hello@applab.club</a> &bull; Discord: <a href="https://discord.com" target="_blank" rel="noopener" class="footer-link">discord.gg/applab</a></p>
+<p class="footer-meta">&copy; 2026 AppLab (applab.club) &bull; Version 1.1</p>
+</div>
 </footer>
+<script src="theme.js"></script>
 <script>
+       const allowedCities = [
+           "Warsaw", "Warszawa", "Szczecin", "Kraków", "Krakow",
+           "Wrocław", "Wroclaw", "Gdańsk", "Gdansk", "Poznań", "Poznan",
+           "Łódź", "Lodz", "Katowice", "Online"
+       ];
        document.getElementById('eventForm').addEventListener('submit', function(e) {
            e.preventDefault();
            const organizer = document.getElementById('organizer').value.trim();
            const email = document.getElementById('email').value.trim();
            const title = document.getElementById('title').value.trim();
-           const city = document.getElementById('city').value.trim();
+           const cityInput = document.getElementById('city');
+           const city = cityInput.value.trim();
            const date = document.getElementById('date').value;
-           // Create CSV content
-           const headers = ['Organizer,Email,Event Title,City,Date'];
-           const row = [`"${organizer}","${email}","${title}","${city}","${date}"`];
-           const csvContent = "data:text/csv;charset=utf-8," + [headers, row].join("\n");
-           // Trigger CSV file download
-           const encodedUri = encodeURI(csvContent);
+           const cityError = document.getElementById('cityError');
+           const statusBox = document.getElementById('statusMessage');
+           // Validate city against supported list
+           const isValidCity = allowedCities.some(c => c.toLowerCase() === city.toLowerCase());
+           if (!isValidCity) {
+               cityError.textContent = "Please select a supported city from the dropdown list (e.g., Warsaw, Szczecin, Łódź, or Online).";
+               cityInput.focus();
+               return;
+           }
+           cityError.textContent = "";
+           // Escape double quotes safely for CSV
+           const esc = (val) => `"${val.replace(/"/g, '""')}"`;
+           const headers = "Organizer,Email,Event Title,City,Date";
+           const row = [esc(organizer), esc(email), esc(title), esc(city), esc(date)].join(",");
+           // Add UTF-8 BOM (\uFEFF) so Polish characters (Łódź, Kraków) render properly in Excel
+           const csvBlob = new Blob(["\uFEFF" + headers + "\n" + row], { type: "text/csv;charset=utf-8;" });
+           const url = URL.createObjectURL(csvBlob);
            const link = document.createElement("a");
-           link.setAttribute("href", encodedUri);
-           link.setAttribute("download", "applab_event_record.csv");
+           link.href = url;
+           link.download = "applab_event_record.csv";
            document.body.appendChild(link);
            link.click();
            document.body.removeChild(link);
-           // Add event visually to the page list
+           URL.revokeObjectURL(url);
+           // Append new event to visible list safely
            const eventList = document.getElementById('event-list');
            const newItem = document.createElement('div');
            newItem.className = 'event-item';
-           newItem.innerHTML = `<h3>${title} (${city})</h3><p><strong>Date:</strong> ${date} | <strong>Host:</strong> ${organizer}</p>`;
+           const heading = document.createElement('h3');
+           heading.textContent = `${title} — ${city}`;
+           const details = document.createElement('p');
+           details.innerHTML = `<strong>Date:</strong> ${date} &bull; <strong>Location:</strong> ${city} &bull; <strong>Host:</strong> ${organizer}`;
+           newItem.appendChild(heading);
+           newItem.appendChild(details);
            eventList.appendChild(newItem);
-           document.getElementById('statusMessage').textContent = "Success! Event added and applab_event_record.csv downloaded.";
+           // Show clear confirmation banner
+           statusBox.hidden = false;
+           statusBox.innerHTML = `<strong>Event Successfully Submitted!</strong> "${title}" in ${city} (${date}) has been added to the list above, and <code>applab_event_record.csv</code> has been downloaded.`;
            this.reset();
        });
 </script>
