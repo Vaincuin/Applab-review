@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AppLab | AI App Thinktank</title>
+<meta name="description" content="AppLab (applab.club) — A global community and thinktank where creators learn and build AI-powered apps together.">
+<title>AppLab | AI App Thinktank &amp; Builder Club</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,45 +15,67 @@
 <span class="logo-text">AppLab</span>
 </a>
 <ul class="nav-links">
-<li><a href="index.html" class="active">Home</a></li>
+<li><a href="index.html" class="active" aria-current="page">Home</a></li>
 <li><a href="events.html">Events</a></li>
 <li><a href="courses.html">Courses</a></li>
-<li><a href="index.html#join" class="btn-primary">Join Discord</a></li>
+<li><a href="#join" class="btn-primary">Join Discord</a></li>
+<li>
+<button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">
+                       Dark Mode
+</button>
+</li>
 </ul>
 </nav>
 </header>
 <main>
 <section id="hero">
 <div class="hero-content">
-<h1>Synthesize Your Next Big App.</h1>
-<p>AppLab is a global thinktank for creators, developers, and thinkers interested in making apps with AI. Jump into the lab and build together.</p>
-<a href="events.html" class="btn-primary">Explore Local Events</a>
-<a href="courses.html" class="btn-secondary">Browse Courses</a>
+<span class="pill-tag">Global AI Builder Community &bull; Free to Join</span>
+<h1>Learn &amp; Build AI-Powered Apps Together.</h1>
+<p>AppLab is a collaborative social club and thinktank for beginners, designers, and developers turning artificial intelligence ideas into real working apps—through Discord discussions, free step-by-step courses, and local city meetups.</p>
+<div class="hero-actions">
+<a href="events.html" class="btn-primary">Explore &amp; Host Events</a>
+<a href="courses.html" class="btn-secondary">Browse Free Courses</a>
+</div>
 </div>
 </section>
 <section id="about">
 <h2>What Happens in the Lab?</h2>
+<p class="section-intro">No prior AI engineering degree required. Here is how our community works:</p>
 <div class="features-container">
 <article class="feature-card">
-<h3>Global Discord Thinktank</h3>
-<p>Members communicate daily on Discord to discuss AI models, share app ideas, and swap best practices.</p>
+<h3>1. Global Discord Thinktank</h3>
+<p>Members chat daily on Discord to compare AI models, share app prototypes, troubleshoot code, and exchange practical tips.</p>
 </article>
 <article class="feature-card">
-<h3>Member-Led Local Events</h3>
-<p>Organize or join local meetups in your city whenever you want-announced right here on the site.</p>
+<h3>2. Member-Led Local Events</h3>
+<p>Any member can organize a local meetup or workshop in their city (such as Warsaw, Szczecin, or Łódź) and publish it on our Events board.</p>
 </article>
 <article class="feature-card">
-<h3>AI App Courses</h3>
-<p>Step-by-step materials designed to guide members through the full process of building apps with AI.</p>
+<h3>3. Practical AI App Courses</h3>
+<p>Follow beginner-friendly guides that walk you from connecting your first AI API to launching a complete application.</p>
 </article>
+</div>
+</section>
+<section id="credibility">
+<h2>Who Is Behind AppLab?</h2>
+<div class="info-banner">
+<p><strong>Founded by Student &amp; Independent AI Builders:</strong> AppLab is organized by a core team of founders and community chapter managers coordinated via our official Discord server.</p>
+<p><strong>Contact &amp; Verification:</strong> Questions about hosting or partnerships? Reach the team at <a href="mailto:hello@applab.club" class="inline-link">hello@applab.club</a> or verify community announcements on Discord.</p>
+<p class="demo-note"><em>Prototype Notice: This v1.1 build is a student web development demonstration for applab.club.</em></p>
 </div>
 </section>
 </main>
 <footer id="join">
+<div class="footer-inner">
+<div>
 <h2>Ready to hit the lab?</h2>
-<p>Connect with builders worldwide on our Discord server.</p>
+<p>Connect with builders worldwide on Discord or contact <a href="mailto:hello@applab.club" class="footer-link">hello@applab.club</a>.</p>
+</div>
 <a href="https://discord.com" target="_blank" rel="noopener" class="btn-primary">Join the Discord</a>
-<p class="footer-meta">&copy; 2026 AppLab (applab.club) | Version 1.0</p>
+</div>
+<p class="footer-meta">&copy; 2026 AppLab (applab.club) &bull; Version 1.1 (Student Prototype)</p>
 </footer>
+<script src="theme.js"></script>
 </body>
 </html>
