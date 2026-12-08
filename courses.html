@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free beginner-friendly AI app development courses from AppLab.">
 <title>Courses | AppLab</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -14,41 +15,56 @@
 <span class="logo-text">AppLab</span>
 </a>
 <ul class="nav-links">
-<li><a href="index.html" class="active">Home</a></li>
+<li><a href="index.html">Home</a></li>
 <li><a href="events.html">Events</a></li>
-<li><a href="courses.html">Courses</a></li>
+<li><a href="courses.html" class="active" aria-current="page">Courses</a></li>
 <li><a href="index.html#join" class="btn-primary">Join Discord</a></li>
+<li>
+<button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">
+                       Dark Mode
+</button>
+</li>
 </ul>
 </nav>
 </header>
 <main>
 <section>
 <h2>AppLab Course Library</h2>
-<p>Explore practical guides on synthesizing AI models into functional applications.</p>
+<p class="section-intro">All core starter modules are <strong>100% free</strong> for community members. Each module pairs with a live study group on our Events page.</p>
 <div class="courses-container">
 <article class="course-card">
-<span class="badge">Module 01</span>
+<div class="card-top">
+<span class="badge">Module 01 &bull; Free</span>
 <h3>Intro to AI APIs</h3>
-<p>Learn how to connect your frontend application to modern LLM and vision APIs.</p>
-<a href="events.html" class="btn-text">Join Study Group &rarr;</a>
+<p>Learn how to connect a basic webpage to modern text and image AI models step by step—no prior backend experience needed.</p>
+</div>
+<a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
 </article>
 <article class="course-card">
-<span class="badge">Module 02</span>
-<h3>Prompt Engineering for Devs</h3>
-<p>Best practices for structuring system prompts, JSON outputs, and reliable workflows.</p>
-<a href="events.html" class="btn-text">Join Study Group &rarr;</a>
+<div class="card-top">
+<span class="badge">Module 02 &bull; Free</span>
+<h3>Prompt Engineering for Apps</h3>
+<p>Discover practical rules for writing reliable instructions so your AI app returns structured, accurate answers every time.</p>
+</div>
+<a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
 </article>
 <article class="course-card">
-<span class="badge">Module 03</span>
+<div class="card-top">
+<span class="badge">Module 03 &bull; Free</span>
 <h3>Rapid Prototyping &amp; Launch</h3>
-<p>Take your AI app idea from a local prototype to a live deployed product.</p>
-<a href="events.html" class="btn-text">Join Study Group &rarr;</a>
+<p>Turn your AI idea into a testable prototype, gather peer feedback, and publish it online for real users.</p>
+</div>
+<a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
 </article>
 </div>
 </section>
 </main>
 <footer>
-<p class="footer-meta">&copy; 2026 AppLab (applab.club) | Version 1.0</p>
+<div class="footer-inner">
+<p>Contact: <a href="mailto:hello@applab.club" class="footer-link">hello@applab.club</a> &bull; Discord: <a href="https://discord.com" target="_blank" rel="noopener" class="footer-link">discord.gg/applab</a></p>
+<p class="footer-meta">&copy; 2026 AppLab (applab.club) &bull; Version 1.1</p>
+</div>
 </footer>
+<script src="theme.js"></script>
 </body>
 </html>
