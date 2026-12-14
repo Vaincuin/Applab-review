@@ -216,16 +216,18 @@ nav {
     font-weight: 600;
 }
 
-/* Hero Section with Background Image & Readability Overlay */
+/* Hero Section with Background Image (images/hero-bg.jpeg) & Readability Overlay */
 #hero {
     text-align: center;
     padding: 4.5rem 2rem;
+    background-color: #121417;
     background-image:
-        linear-gradient(
-            rgba(18, 20, 23, 0.72),
-            rgba(18, 20, 23, 0.82)
+        radial-gradient(
+            circle at center,
+            rgba(18, 20, 23, 0.88) 0%,
+            rgba(18, 20, 23, 0.45) 100%
         ),
-        url('images/hero-bg.jpg');
+        url('images/hero-bg.jpeg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
