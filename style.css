@@ -6,7 +6,6 @@
 
     /* Light Mode Semantic Tokens */
     --bg-page: #F2F4F6;
-    --bg-hero: radial-gradient(circle at center, #FFFFFF 0%, #E9E9E9 100%);
     --bg-surface: #FFFFFF;
     --text-main: #1D1D1D;
     --text-muted: #424852;
@@ -21,7 +20,6 @@
 [data-theme="dark"] {
     /* Dark Mode Semantic Tokens */
     --bg-page: #121417;
-    --bg-hero: radial-gradient(circle at center, #1E2228 0%, #121417 100%);
     --bg-surface: #1B1F24;
     --text-main: #F3F4F6;
     --text-muted: #C5CBD3;
@@ -218,7 +216,7 @@ nav {
     font-weight: 600;
 }
 
-/* Hero Section z grafiką w tle i warstwą zapewniającą czytelność tekstu */
+/* Hero Section with Background Image & Readability Overlay */
 #hero {
     text-align: center;
     padding: 4.5rem 2rem;
@@ -227,7 +225,7 @@ nav {
             rgba(18, 20, 23, 0.72),
             rgba(18, 20, 23, 0.82)
         ),
-        url('images/hero-bg.jpeg');
+        url('images/hero-bg.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -238,6 +236,18 @@ nav {
 .hero-content {
     max-width: 780px;
     margin: auto;
+}
+
+.pill-tag {
+    display: inline-block;
+    background-color: var(--gunmetal-black);
+    color: var(--lab-green);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(0, 239, 188, 0.35);
 }
 
 #hero h1 {
@@ -255,6 +265,13 @@ nav {
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
 }
 
+.hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
 #hero .btn-secondary {
     color: #FFFFFF;
     border-color: #FFFFFF;
@@ -264,6 +281,22 @@ nav {
     background-color: #FFFFFF;
     color: #1D1D1D;
 }
+
+/* Sections & Cards */
+section {
+    padding: 3.5rem 5%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+section h2 {
+    font-size: 1.85rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 4px solid var(--lab-green);
+    display: inline-block;
+    padding-bottom: 0.25rem;
+}
+
 /* Centered Section for Host a Local Event */
 .centered-section {
     display: flex;
