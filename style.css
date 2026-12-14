@@ -492,6 +492,29 @@ footer {
     border-top: 4px solid var(--lab-green);
 }
 
+.footer-cta {
+    max-width: 1200px;
+    margin: 0 auto 2.25rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid rgba(233, 233, 233, 0.16);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.footer-cta h2 {
+    color: #FFFFFF;
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.footer-cta p {
+    color: #C5CBD3;
+    font-size: 0.98rem;
+}
+
 .footer-grid {
     max-width: 1200px;
     margin: auto;
