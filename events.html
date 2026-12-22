@@ -170,6 +170,149 @@
 </footer>
 <script src="theme.js"></script>
   <script src="site-ui.js"></script>
+  <script>
+    (function () {
+        const MAX_YEARS_AHEAD = 5;
+        const ALLOW_PAST_DATES = false; // Zmień na true, jeśli chcesz pozwalać na przeszłe daty
+        let lastToastMsg = "";
+        let lastToastTime = 0;
+
+        function pad2(n) {
+            return String(n).padStart(2, "0");
+        }
+
+        function formatDateInput(date) {
+            return String(date.getFullYear()).padStart(4, "0") + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate());
+        }
+
+        function getBounds() {
+            const now = new Date();
+            const minDate = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const targetYear = now.getFullYear() + MAX_YEARS_AHEAD;
+            // Bezpieczna obsługa 29 lutego (np. 2028-02-29 + 5 lat -> 2033-02-28)
+            const lastDay = new Date(targetYear, now.getMonth() + 1, 0).getDate();
+            const maxDate = new Date(targetYear, now.getMonth(), Math.min(now.getDate(), lastDay));
+
+            const minStr = formatDateInput(minDate);
+            const maxStr = formatDateInput(maxDate);
+
+            return {
+                minStr: minStr,
+                maxStr: maxStr,
+                minNum: minDate.getFullYear() * 10000 + (minDate.getMonth() + 1) * 100 + minDate.getDate(),
+                maxNum: maxDate.getFullYear() * 10000 + (maxDate.getMonth() + 1) * 100 + maxDate.getDate()
+            };
+        }
+
+        function parseDateParts(value) {
+            const match = /^(\d+)-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec((value || "").trim());
+            if (!match) return null;
+            const year = Number(match[1]);
+            const month = Number(match[2]);
+            const day = Number(match[3]);
+            const dt = new Date(0);
+            dt.setFullYear(year, month - 1, day);
+            if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day) {
+                return null;
+            }
+            return {
+                year: year,
+                month: month,
+                day: day,
+                dayNum: year * 10000 + month * 100 + day
+            };
+        }
+
+        function notify(msg) {
+            const now = Date.now();
+            if (msg === lastToastMsg && now - lastToastTime < 600) return;
+            lastToastMsg = msg;
+            lastToastTime = now;
+            if (typeof window.showAppLabToast === "function") {
+                window.showAppLabToast(msg, "warning");
+            }
+        }
+
+        function applyLimitsToInput(input) {
+            const bounds = getBounds();
+            const isDateTime = input.type === "datetime-local";
+            if (!ALLOW_PAST_DATES) {
+                input.min = isDateTime ? bounds.minStr + "T00:00" : bounds.minStr;
+            } else {
+                input.removeAttribute("min");
+            }
+            input.max = isDateTime ? bounds.maxStr + "T23:59" : bounds.maxStr;
+        }
+
+        function getValidationError(input) {
+            if (!input.value) {
+                return input.validity && input.validity.badInput ? "Please enter a valid date." : "";
+            }
+            const parsed = parseDateParts(input.value);
+            const bounds = getBounds();
+            if (!parsed) {
+                return "Please enter a valid date.";
+            }
+            if (parsed.dayNum > bounds.maxNum) {
+                return "Events can only be scheduled up to " + MAX_YEARS_AHEAD + " years ahead (latest allowed: " + bounds.maxStr + ").";
+            }
+            if (!ALLOW_PAST_DATES && parsed.dayNum < bounds.minNum) {
+                return "Please choose today or a future date (earliest allowed: " + bounds.minStr + ").";
+            }
+            return "";
+        }
+
+        function initEventDateLimits() {
+            const dateInputs = document.querySelectorAll('form input[type="date"], form input[type="datetime-local"]');
+            dateInputs.forEach(function (input) {
+                applyLimitsToInput(input);
+
+                input.addEventListener("focus", function () {
+                    applyLimitsToInput(input);
+                });
+
+                input.addEventListener("input", function () {
+                    input.setCustomValidity("");
+                });
+
+                input.addEventListener("blur", function () {
+                    applyLimitsToInput(input);
+                    const error = getValidationError(input);
+                    input.setCustomValidity(error);
+                    if (error) notify(error);
+                });
+            });
+
+            // Przechwycenie submit w fazie capture, żeby zablokować rok 3000 przed istniejącym skryptem
+            document.addEventListener("submit", function (e) {
+                const form = e.target;
+                if (!form || !form.querySelectorAll) return;
+                const inputs = form.querySelectorAll('input[type="date"], input[type="datetime-local"]');
+                for (let i = 0; i < inputs.length; i++) {
+                    const input = inputs[i];
+                    applyLimitsToInput(input);
+                    const error = getValidationError(input);
+                    if (error) {
+                        e.preventDefault();
+                        e.stopImmediatePropagation();
+                        input.setCustomValidity(error);
+                        input.focus();
+                        input.reportValidity();
+                        notify(error);
+                        return;
+                    }
+                    input.setCustomValidity("");
+                }
+            }, true);
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initEventDateLimits);
+        } else {
+            initEventDateLimits();
+        }
+    })();
+</script>
 <script>
        const allowedCities = [
            "Warszawa", "Kraków", "Łódź", "Wrocław", "Poznań",
