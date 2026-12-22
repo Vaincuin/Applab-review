@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Free beginner and intermediate AI app development courses from AppLab with interactive syllabi and progress tracking.">
+    <meta name="description" content="Free beginner and intermediate AI app development courses from AppLab with interactive syllabi, progress tracking, and completion certificate.">
     <title>Courses | AppLab</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="images/logo.png">
-<link rel="apple-touch-icon" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
     <style>
         [hidden] { display: none !important; }
         .btn-sm { padding: 0.45rem 0.95rem; font-size: 0.9rem; }
@@ -15,6 +15,26 @@
             background-color: var(--gunmetal-black) !important;
             color: var(--lab-green) !important;
             border: 1.5px solid var(--lab-green) !important;
+        }
+        /* Certificate Unlock Row inside Progress Panel */
+        .progress-cert-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 0.9rem;
+            padding-top: 0.85rem;
+            border-top: 1px solid var(--border-color, #dfe4ea);
+        }
+        .cert-lock-hint {
+            font-size: 0.9rem;
+            color: var(--text-muted, #555);
+            font-weight: 500;
+        }
+        .cert-lock-hint.is-unlocked {
+            color: var(--text-main, #1D1D1D);
+            font-weight: 700;
         }
         /* Course Card Thumbnails (16:9 flush top edge) */
         .course-card {
@@ -51,7 +71,7 @@
             justify-content: space-between;
             flex: 1;
         }
-        /* Modal Styling */
+        /* Modals */
         .modal-overlay {
             position: fixed; inset: 0;
             background-color: rgba(18, 20, 23, 0.72);
@@ -59,21 +79,226 @@
             padding: 1rem; z-index: 1000;
         }
         .modal-card {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-color);
-            border-top: 4px solid var(--lab-green);
+            background-color: var(--bg-surface, #ffffff);
+            border: 1px solid var(--border-color, #dfe4ea);
+            border-top: 4px solid var(--lab-green, #00EFBC);
             border-radius: 10px; padding: 1.75rem;
             max-width: 520px; width: 100%;
             max-height: 90vh; overflow-y: auto;
         }
+        .cert-modal-card {
+            max-width: 780px;
+        }
         .modal-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-        .modal-header h2 { font-size: 1.4rem; border-bottom: 3px solid var(--lab-green); padding-bottom: 0.15rem; }
+        .modal-header h2 { font-size: 1.4rem; border-bottom: 3px solid var(--lab-green, #00EFBC); padding-bottom: 0.15rem; }
         .modal-close {
-            background: transparent; border: none; color: var(--text-muted);
+            background: transparent; border: none; color: var(--text-muted, #666);
             font-size: 1.9rem; line-height: 1; cursor: pointer; padding: 0.1rem 0.4rem;
         }
-        .modal-close:hover { color: var(--lab-green); }
-        .modal-subtitle { margin: 0.75rem 0 1.25rem; color: var(--text-muted); font-weight: 600; }
+        .modal-close:hover { color: var(--lab-green, #00EFBC); }
+        .modal-subtitle { margin: 0.75rem 0 1.25rem; color: var(--text-muted, #555); font-weight: 600; }
+        /* Certificate Form & Printable Frame */
+        .cert-form-box {
+            margin: 1rem 0 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .cert-form-box label {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .cert-input {
+            width: 100%;
+            padding: 0.65rem 0.85rem;
+            border: 1px solid var(--border-color, #cbd5e1);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: var(--bg-surface, #fff);
+            color: var(--text-main, #1D1D1D);
+        }
+        .cert-input:focus {
+            outline: 2px solid var(--lab-green, #00EFBC);
+            border-color: var(--lab-green, #00EFBC);
+        }
+        .certificate-frame {
+            background: #ffffff;
+            color: #1D1D1D;
+            border: 8px solid #1D1D1D;
+            outline: 2px solid #00EFBC;
+            outline-offset: -14px;
+            border-radius: 6px;
+            padding: 2.5rem 2.25rem 2rem;
+            text-align: center;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .cert-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 0.35rem;
+        }
+        .cert-logo {
+            width: 34px;
+            height: 34px;
+            object-fit: contain;
+            border-radius: 4px;
+        }
+        .cert-brand-name {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #1D1D1D;
+        }
+        .cert-brand-sub {
+            font-size: 0.72rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #4b5563;
+            margin-bottom: 1.35rem;
+        }
+        .cert-accent-bar {
+            width: 84px;
+            height: 4px;
+            background: #00EFBC;
+            margin: 0 auto 1.1rem;
+            border-radius: 99px;
+        }
+        .cert-heading {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1D1D1D;
+            margin: 0 0 0.5rem;
+            letter-spacing: 0.02em;
+            border: none !important;
+        }
+        .cert-label {
+            font-size: 0.92rem;
+            color: #4b5563;
+            margin: 0.35rem 0;
+        }
+        .cert-recipient {
+            font-size: 2.15rem;
+            font-weight: 700;
+            color: #111417;
+            margin: 0.45rem auto 0.6rem;
+            padding: 0 0.5rem 0.3rem;
+            border-bottom: 2px solid #00EFBC;
+            display: inline-block;
+            min-width: 240px;
+            max-width: 100%;
+            word-break: break-word;
+        }
+        .cert-track {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #1D1D1D;
+            margin: 0.3rem 0 0.85rem;
+        }
+        .cert-modules-pill {
+            font-size: 0.78rem;
+            color: #374151;
+            background: #f3f4f6;
+            border: 1px solid #d1d5db;
+            border-radius: 99px;
+            padding: 0.35rem 0.95rem;
+            display: inline-block;
+            margin-bottom: 1.75rem;
+        }
+        .cert-footer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 1rem;
+            text-align: left;
+        }
+        .cert-meta-block {
+            flex: 1 1 140px;
+        }
+        .cert-meta-block.cert-meta-center {
+            text-align: center;
+        }
+        .cert-meta-block.cert-meta-right {
+            text-align: right;
+        }
+        .cert-meta-value {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #1D1D1D;
+            display: block;
+            margin-bottom: 0.2rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+        }
+        .cert-meta-signature {
+            font-size: 1.05rem;
+            font-style: italic;
+            font-weight: 700;
+            color: #1D1D1D;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        .cert-meta-label {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #6b7280;
+        }
+        .modal-footer-actions {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            margin-top: 1.25rem;
+        }
+        @media (max-width: 600px) {
+            .certificate-frame { padding: 1.65rem 1.15rem 1.35rem; }
+            .cert-heading { font-size: 1.45rem; }
+            .cert-recipient { font-size: 1.55rem; min-width: 180px; }
+            .cert-meta-block,
+            .cert-meta-block.cert-meta-center,
+            .cert-meta-block.cert-meta-right { text-align: center; }
+        }
+        /* Print ONLY the Certificate when Certificate modal is open */
+        @media print {
+            @page { size: landscape; margin: 12mm; }
+            body.cert-modal-open > *:not(#certificateModal) {
+                display: none !important;
+            }
+            body.cert-modal-open #certificateModal {
+                position: static !important;
+                background: none !important;
+                padding: 0 !important;
+                display: block !important;
+            }
+            body.cert-modal-open #certificateModal .modal-card {
+                max-width: 100% !important;
+                max-height: none !important;
+                overflow: visible !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                background: transparent !important;
+            }
+            body.cert-modal-open #certificateModal .modal-header,
+            body.cert-modal-open #certificateModal .cert-form-box,
+            body.cert-modal-open #certificateModal .modal-footer-actions {
+                display: none !important;
+            }
+            body.cert-modal-open #certificatePreview {
+                box-shadow: none !important;
+                margin: 0 auto !important;
+                width: 100% !important;
+                max-width: 960px !important;
+                page-break-inside: avoid;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
     </style>
 </head>
 <body>
@@ -98,7 +323,7 @@
     <main>
         <section>
             <h2>AppLab Course Library</h2>
-            <p class="section-intro">All core modules are <strong>100% free</strong> for community members. Track your progress locally, preview each syllabus, and ask questions anytime on our Discord server.</p>
+            <p class="section-intro">All core modules are <strong>100% free</strong> for community members. Track your progress locally, preview each syllabus, earn a completion certificate, and ask questions anytime on our Discord server.</p>
 
             <div class="progress-panel" aria-live="polite">
                 <div class="progress-header">
@@ -107,6 +332,10 @@
                 </div>
                 <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
                     <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-cert-row" id="progressCertRow">
+                    <span id="certLockHint" class="cert-lock-hint">Complete all 5 modules to unlock your certificate.</span>
+                    <button type="button" id="claimCertBtn" class="btn-primary btn-sm" hidden style="display: none;">Claim Certificate</button>
                 </div>
             </div>
 
@@ -296,13 +525,14 @@
                     <p>Click <strong>Ask Mentors on Discord</strong> on any course card to join our community channels, share code snippets, and get feedback from other builders.</p>
                 </details>
                 <details class="faq-item">
-                    <summary>How is my course progress saved?</summary>
-                    <p>Your completed modules are saved automatically in your browser using <code>localStorage</code>. No account or login is required, and your progress stays intact when you return on the same device.</p>
+                    <summary>How is my course progress and certificate saved?</summary>
+                    <p>Your completed modules, name, certificate ID, and issue date are saved locally in your browser using <code>localStorage</code>. No account or login is required, and you can print or save the certificate as a PDF anytime.</p>
                 </details>
             </div>
         </section>
     </main>
 
+    <!-- Syllabus Modal -->
     <div id="syllabusModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="syllabusTitle" hidden style="display: none;">
         <div class="modal-card">
             <div class="modal-header">
@@ -314,6 +544,56 @@
             <div class="modal-footer-actions">
                 <button type="button" id="modalToggleCompleteBtn" class="btn-primary">Mark Module Complete</button>
                 <a href="https://discord.com" target="_blank" rel="noopener" class="btn-secondary">Ask on Discord</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificateModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="certModalTitle" hidden style="display: none;">
+        <div class="modal-card cert-modal-card">
+            <div class="modal-header">
+                <h2 id="certModalTitle">Your AppLab Certificate</h2>
+                <button type="button" id="closeCertBtn" class="modal-close" aria-label="Close certificate">&times;</button>
+            </div>
+
+            <div class="cert-form-box">
+                <label for="certNameInput">Full Name (displayed on certificate)</label>
+                <input type="text" id="certNameInput" class="cert-input" placeholder="e.g., Anna Kowalska" maxlength="60" autocomplete="name">
+            </div>
+
+            <div id="certificatePreview" class="certificate-frame">
+                <div class="cert-brand">
+                    <img src="images/logo.png" alt="AppLab Logo" class="cert-logo">
+                    <span class="cert-brand-name">APPLAB</span>
+                </div>
+                <div class="cert-brand-sub">Global AI Thinktank &amp; Builder Community</div>
+                <div class="cert-accent-bar"></div>
+                <h3 class="cert-heading">Certificate of Completion</h3>
+                <p class="cert-label">This certifies that</p>
+                <div id="certRecipientName" class="cert-recipient">Your Name</div>
+                <p class="cert-label">has successfully completed all 5 core modules of the</p>
+                <div class="cert-track">AppLab AI App Development Track</div>
+                <div class="cert-modules-pill">AI APIs &bull; Prompt Engineering &bull; Rapid Prototyping &bull; UI/UX for AI &bull; RAG &amp; Search</div>
+
+                <div class="cert-footer-row">
+                    <div class="cert-meta-block">
+                        <span id="certDateValue" class="cert-meta-value">—</span>
+                        <span class="cert-meta-label">Date Issued</span>
+                    </div>
+                    <div class="cert-meta-block cert-meta-center">
+                        <span id="certIdValue" class="cert-meta-value">—</span>
+                        <span class="cert-meta-label">Certificate ID</span>
+                    </div>
+                    <div class="cert-meta-block cert-meta-right">
+                        <span class="cert-meta-signature">AppLab Team</span>
+                        <span class="cert-meta-label">applab.club</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer-actions">
+                <button type="button" id="printCertBtn" class="btn-primary">Print / Save as PDF</button>
+                <button type="button" id="copyCertIdBtn" class="btn-secondary">Copy Certificate ID</button>
             </div>
         </div>
     </div>
@@ -353,6 +633,7 @@
     </footer>
 
     <script src="theme.js"></script>
+    <script src="site-ui.js"></script>
     <script>
         (function () {
             const syllabusData = {
@@ -411,9 +692,25 @@
             };
 
             const STORAGE_KEY = "applab-course-progress";
+            const CERT_NAME_KEY = "applab-cert-name";
+            const CERT_ID_KEY = "applab-cert-id";
+            const CERT_DATE_KEY = "applab-cert-date";
+
+            function safeGet(key) {
+                try { return localStorage.getItem(key); } catch (e) { return null; }
+            }
+            function safeSet(key, val) {
+                try { localStorage.setItem(key, val); } catch (e) {}
+            }
+            function notify(msg, type) {
+                if (typeof window.showAppLabToast === "function") {
+                    window.showAppLabToast(msg, type || "success");
+                }
+            }
+
             let completed = [];
             try {
-                const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+                const parsed = JSON.parse(safeGet(STORAGE_KEY) || "[]");
                 if (Array.isArray(parsed)) completed = parsed;
             } catch (e) {
                 completed = [];
@@ -427,20 +724,64 @@
             const progressText = document.getElementById("progressText");
             const progressFill = document.getElementById("progressFill");
             const progressBar = document.getElementById("progressBar");
-            const modal = document.getElementById("syllabusModal");
+            const certLockHint = document.getElementById("certLockHint");
+            const claimCertBtn = document.getElementById("claimCertBtn");
+
+            const syllabusModal = document.getElementById("syllabusModal");
             const closeSyllabusBtn = document.getElementById("closeSyllabusBtn");
             const syllabusTitle = document.getElementById("syllabusTitle");
             const syllabusMeta = document.getElementById("syllabusMeta");
             const syllabusLessons = document.getElementById("syllabusLessons");
             const modalToggleCompleteBtn = document.getElementById("modalToggleCompleteBtn");
 
+            const certModal = document.getElementById("certificateModal");
+            const closeCertBtn = document.getElementById("closeCertBtn");
+            const certNameInput = document.getElementById("certNameInput");
+            const certRecipientName = document.getElementById("certRecipientName");
+            const certDateValue = document.getElementById("certDateValue");
+            const certIdValue = document.getElementById("certIdValue");
+            const printCertBtn = document.getElementById("printCertBtn");
+            const copyCertIdBtn = document.getElementById("copyCertIdBtn");
+
             let currentFilter = "all";
             let activeModuleId = null;
 
+            function generateCertId() {
+                const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+                let suffix = "";
+                for (let i = 0; i < 6; i++) {
+                    suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+                }
+                return "APL-" + new Date().getFullYear() + "-" + suffix;
+            }
+
+            function ensureCertificateMetadata() {
+                let certId = safeGet(CERT_ID_KEY);
+                let certDate = safeGet(CERT_DATE_KEY);
+                if (!certId) {
+                    certId = generateCertId();
+                    safeSet(CERT_ID_KEY, certId);
+                }
+                if (!certDate) {
+                    certDate = new Date().toLocaleDateString("en-US", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric"
+                    });
+                    safeSet(CERT_DATE_KEY, certDate);
+                }
+                certIdValue.textContent = certId;
+                certDateValue.textContent = certDate;
+                return certId;
+            }
+
+            function syncCertNamePreview() {
+                const trimmed = certNameInput.value.trim();
+                certRecipientName.textContent = trimmed || "Your Name";
+            }
+
             function saveAndRenderProgress() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(completed));
-                } catch (e) {}
+                safeSet(STORAGE_KEY, JSON.stringify(completed));
 
                 const total = cards.length;
                 const count = completed.filter(id => cards.some(c => c.dataset.id === id)).length;
@@ -464,13 +805,41 @@
                     const isDone = completed.includes(activeModuleId);
                     modalToggleCompleteBtn.textContent = isDone ? "Completed ✓ (Undo)" : "Mark Module Complete";
                 }
+
+                if (count >= total && total > 0) {
+                    ensureCertificateMetadata();
+                    certLockHint.textContent = "All 5 modules completed! Your certificate is ready.";
+                    certLockHint.classList.add("is-unlocked");
+                    claimCertBtn.hidden = false;
+                    claimCertBtn.style.display = "inline-flex";
+                } else {
+                    const remaining = total - count;
+                    certLockHint.textContent = "Complete " + remaining + (remaining === 1 ? " more module" : " more modules") + " to unlock your certificate.";
+                    certLockHint.classList.remove("is-unlocked");
+                    claimCertBtn.hidden = true;
+                    claimCertBtn.style.display = "none";
+                }
+
+                return { count: count, total: total };
             }
 
             function toggleComplete(id) {
-                completed = completed.includes(id)
+                const wasDone = completed.includes(id);
+                completed = wasDone
                     ? completed.filter(item => item !== id)
                     : completed.concat(id);
-                saveAndRenderProgress();
+
+                const result = saveAndRenderProgress();
+                const num = id.replace("mod-", "");
+                if (!wasDone) {
+                    if (result.count >= result.total) {
+                        notify("All 5/5 modules completed! Click 'Claim Certificate' to download it.", "success");
+                    } else {
+                        notify("Module " + num + " marked as complete (" + result.count + "/" + result.total + ").", "success");
+                    }
+                } else {
+                    notify("Module " + num + " marked as incomplete.", "info");
+                }
             }
 
             function applyFilters() {
@@ -507,17 +876,35 @@
                     syllabusLessons.appendChild(li);
                 });
                 saveAndRenderProgress();
-                modal.hidden = false;
-                modal.style.display = "flex";
+                syllabusModal.hidden = false;
+                syllabusModal.style.display = "flex";
                 document.body.style.overflow = "hidden";
                 closeSyllabusBtn.focus();
             }
 
             function closeSyllabus() {
-                modal.hidden = true;
-                modal.style.display = "none";
+                syllabusModal.hidden = true;
+                syllabusModal.style.display = "none";
                 document.body.style.overflow = "";
                 activeModuleId = null;
+            }
+
+            function openCertificateModal() {
+                ensureCertificateMetadata();
+                certNameInput.value = safeGet(CERT_NAME_KEY) || "";
+                syncCertNamePreview();
+                certModal.hidden = false;
+                certModal.style.display = "flex";
+                document.body.style.overflow = "hidden";
+                document.body.classList.add("cert-modal-open");
+                certNameInput.focus();
+            }
+
+            function closeCertificateModal() {
+                certModal.hidden = true;
+                certModal.style.display = "none";
+                document.body.style.overflow = "";
+                document.body.classList.remove("cert-modal-open");
             }
 
             filterBtns.forEach(btn => {
@@ -544,12 +931,51 @@
                 if (activeModuleId) toggleComplete(activeModuleId);
             });
 
-            closeSyllabusBtn.addEventListener("click", closeSyllabus);
-            modal.addEventListener("click", e => {
-                if (e.target === modal) closeSyllabus();
+            claimCertBtn.addEventListener("click", openCertificateModal);
+            closeCertBtn.addEventListener("click", closeCertificateModal);
+            certModal.addEventListener("click", e => {
+                if (e.target === certModal) closeCertificateModal();
             });
+            certNameInput.addEventListener("input", () => {
+                safeSet(CERT_NAME_KEY, certNameInput.value.trim());
+                syncCertNamePreview();
+            });
+
+            printCertBtn.addEventListener("click", () => {
+                const name = certNameInput.value.trim();
+                if (!name) {
+                    certNameInput.focus();
+                    notify("Please enter your full name before saving the certificate.", "warning");
+                    return;
+                }
+                safeSet(CERT_NAME_KEY, name);
+                syncCertNamePreview();
+                notify("Opening print dialog — choose 'Save as PDF' to download.", "info");
+                setTimeout(() => window.print(), 180);
+            });
+
+            copyCertIdBtn.addEventListener("click", () => {
+                const id = certIdValue.textContent.trim();
+                if (!id || id === "—") return;
+                if (typeof window.copyAppLabText === "function") {
+                    window.copyAppLabText(id).then(ok => {
+                        notify(ok ? "Certificate ID copied: " + id : "Certificate ID: " + id, ok ? "success" : "info");
+                    });
+                } else {
+                    notify("Certificate ID: " + id, "info");
+                }
+            });
+
+            closeSyllabusBtn.addEventListener("click", closeSyllabus);
+            syllabusModal.addEventListener("click", e => {
+                if (e.target === syllabusModal) closeSyllabus();
+            });
+
             document.addEventListener("keydown", e => {
-                if (e.key === "Escape" && !modal.hidden) closeSyllabus();
+                if (e.key === "Escape") {
+                    if (!certModal.hidden) closeCertificateModal();
+                    else if (!syllabusModal.hidden) closeSyllabus();
+                }
             });
 
             saveAndRenderProgress();
