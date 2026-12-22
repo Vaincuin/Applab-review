@@ -1133,3 +1133,7 @@ footer {
     padding-top: 0.5rem;
     border-top: 1px solid var(--border-color);
 }
+
+[hidden] {
+    display: none !important;
+}
