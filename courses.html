@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Free beginner-friendly AI app development courses from AppLab.">
+    <meta name="description" content="Free beginner to advanced AI app development courses from AppLab with interactive syllabi and progress tracking.">
     <title>Courses | AppLab</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +18,7 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="events.html">Events</a></li>
                 <li><a href="courses.html" class="active" aria-current="page">Courses</a></li>
-                <li><a href="https://discord.com/invite/5Q9fGedd" target="_blank" rel="noopener" class="btn-primary">Join Discord</a></li>
+                <li><a href="https://discord.com" target="_blank" rel="noopener" class="btn-primary">Join Discord</a></li>
                 <li>
                     <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">
                         Dark Mode
@@ -31,73 +31,142 @@
     <main>
         <section>
             <h2>AppLab Course Library</h2>
-            <p class="section-intro">All core starter modules are <strong>100% free</strong> for community members. Each module pairs with a live study group on our Events page.</p>
-            
-            <div class="courses-container">
-                <article class="course-card">
+            <p class="section-intro">All core modules are <strong>100% free</strong> for community members. Track your progress locally, preview each syllabus, and join live study groups on our Events page.</p>
+
+            <!-- Learning Progress Tracker -->
+            <div class="progress-panel" aria-live="polite">
+                <div class="progress-header">
+                    <strong>Your Learning Progress</strong>
+                    <span id="progressText">0 / 6 Modules Completed (0%)</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Filters & Search -->
+            <div class="courses-toolbar">
+                <div class="filter-group" role="group" aria-label="Filter courses by difficulty">
+                    <button type="button" class="filter-btn active" data-filter="all">All</button>
+                    <button type="button" class="filter-btn" data-filter="beginner">Beginner</button>
+                    <button type="button" class="filter-btn" data-filter="intermediate">Intermediate</button>
+                    <button type="button" class="filter-btn" data-filter="advanced">Advanced</button>
+                </div>
+                <div class="search-box">
+                    <label for="courseSearch" class="sr-only">Search courses</label>
+                    <input type="search" id="courseSearch" placeholder="Search courses (e.g., API, Agents, UX)...">
+                </div>
+            </div>
+
+            <!-- Course Cards Grid -->
+            <div class="courses-container" id="coursesGrid">
+                <article class="course-card" data-id="mod-01" data-level="beginner" data-keywords="api fetch json text image beginner">
                     <div class="card-top">
-                        <span class="badge">Module 01 &bull; Free</span>
+                        <div class="card-badges">
+                            <span class="badge">Module 01 &bull; Free</span>
+                            <span class="level-tag level-beginner">Beginner</span>
+                        </div>
                         <h3>Intro to AI APIs</h3>
                         <p>Learn how to connect a basic webpage to modern text and image AI models step by step—no prior backend experience needed.</p>
+                        <ul class="course-meta">
+                            <li><strong>Duration:</strong> ~2 hrs</li>
+                            <li><strong>Format:</strong> 4 Lessons &bull; Self-paced</li>
+                            <li><strong>Outcome:</strong> Build a live AI text responder</li>
+                        </ul>
                     </div>
-                    <a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
+                    <div class="card-actions">
+                        <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-01">View Syllabus</button>
+                        <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-01">Mark Complete</button>
+                        <a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
+                    </div>
                 </article>
 
-                <article class="course-card">
+                <article class="course-card" data-id="mod-02" data-level="beginner" data-keywords="prompt engineering structured json instructions beginner">
                     <div class="card-top">
-                        <span class="badge">Module 02 &bull; Free</span>
+                        <div class="card-badges">
+                            <span class="badge">Module 02 &bull; Free</span>
+                            <span class="level-tag level-beginner">Beginner</span>
+                        </div>
                         <h3>Prompt Engineering for Apps</h3>
                         <p>Discover practical rules for writing reliable instructions so your AI app returns structured, accurate answers every time.</p>
+                        <ul class="course-meta">
+                            <li><strong>Duration:</strong> ~2.5 hrs</li>
+                            <li><strong>Format:</strong> 5 Lessons &bull; Self-paced</li>
+                            <li><strong>Outcome:</strong> Design reusable prompt templates</li>
+                        </ul>
                     </div>
-                    <a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
+                    <div class="card-actions">
+                        <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-02">View Syllabus</button>
+                        <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-02">Mark Complete</button>
+                        <a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
+                    </div>
                 </article>
 
-                <article class="course-card">
+                <article class="course-card" data-id="mod-03" data-level="beginner" data-keywords="rapid prototyping launch deploy feedback github beginner">
                     <div class="card-top">
-                        <span class="badge">Module 03 &bull; Free</span>
+                        <div class="card-badges">
+                            <span class="badge">Module 03 &bull; Free</span>
+                            <span class="level-tag level-beginner">Beginner</span>
+                        </div>
                         <h3>Rapid Prototyping &amp; Launch</h3>
                         <p>Turn your AI idea into a testable prototype, gather peer feedback, and publish it online for real users.</p>
+                        <ul class="course-meta">
+                            <li><strong>Duration:</strong> ~3 hrs</li>
+                            <li><strong>Format:</strong> 4 Lessons &bull; Self-paced</li>
+                            <li><strong>Outcome:</strong> Ship a public demo app</li>
+                        </ul>
                     </div>
-                    <a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
+                    <div class="card-actions">
+                        <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-03">View Syllabus</button>
+                        <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-03">Mark Complete</button>
+                        <a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
+                    </div>
                 </article>
-            </div>
-        </section>
-    </main>
 
-<footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h3>About AppLab</h3>
-                <p>AppLab is a global AI thinktank and builder community where creators, designers, and developers collaborate to design, prototype, and launch artificial intelligence applications.</p>
-            </div>
+                <article class="course-card" data-id="mod-04" data-level="intermediate" data-keywords="ui ux design accessibility wcag chat interface intermediate">
+                    <div class="card-top">
+                        <div class="card-badges">
+                            <span class="badge">Module 04 &bull; Free</span>
+                            <span class="level-tag level-intermediate">Intermediate</span>
+                        </div>
+                        <h3>UI/UX for AI Interfaces</h3>
+                        <p>Design clear loading states, streaming responses, error recovery, and accessible layouts specifically for AI-driven tools.</p>
+                        <ul class="course-meta">
+                            <li><strong>Duration:</strong> ~3 hrs</li>
+                            <li><strong>Format:</strong> 4 Lessons &bull; Self-paced</li>
+                            <li><strong>Outcome:</strong> WCAG-compliant AI interface kit</li>
+                        </ul>
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-04">View Syllabus</button>
+                        <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-04">Mark Complete</button>
+                        <a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
+                    </div>
+                </article>
 
-            <div class="footer-col">
-                <h3>Navigation &amp; Legal</h3>
-                <ul class="footer-list">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="events.html">Events &amp; Meetups</a></li>
-                    <li><a href="courses.html">Course Library</a></li>
-                    <li><a href="privacy.html">Privacy Policy</a></li>
-                    <li><a href="terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
+                <article class="course-card" data-id="mod-05" data-level="intermediate" data-keywords="rag retrieval embeddings documents search intermediate">
+                    <div class="card-top">
+                        <div class="card-badges">
+                            <span class="badge">Module 05 &bull; Free</span>
+                            <span class="level-tag level-intermediate">Intermediate</span>
+                        </div>
+                        <h3>RAG &amp; Document Search</h3>
+                        <p>Connect your app to PDFs, notes, and custom knowledge bases so AI answers stay grounded in your own verified sources.</p>
+                        <ul class="course-meta">
+                            <li><strong>Duration:</strong> ~4 hrs</li>
+                            <li><strong>Format:</strong> 5 Lessons &bull; Self-paced</li>
+                            <li><strong>Outcome:</strong> Build a Q&amp;A docs assistant</li>
+                        </ul>
+                    </div>
+                    <div class="card-actions">
+                        <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-05">View Syllabus</button>
+                        <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-05">Mark Complete</button>
+                        <a href="events.html" class="btn-text">Find Study Group on Events &rarr;</a>
+                    </div>
+                </article>
 
-            <div class="footer-col">
-                <h3>Contact &amp; Community</h3>
-                <ul class="footer-list">
-                    <li>Email: <a href="mailto:hello@applab.club">hello@applab.club</a></li>
-                    <li>Phone: <a href="tel:+48910004210">+48 91 000 42 10</a></li>
-                    <li>Discord: <a href="https://discord.com/invite/5Q9fGedd" target="_blank" rel="noopener">discord.gg/applab</a></li>
-                    <li>Hubs: Szczecin, Warszawa &amp; Global Online</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 AppLab (applab.club). All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="theme.js"></script>
-</body>
-</html>
+                <article class="course-card" data-id="mod-06" data-level="advanced" data-keywords="agents tools automation workflows evaluation advanced">
+                    <div class="card-top">
+                        <div class="card-badges">
+                            <span class="badge">Module 06 &bull; Free</span>
+                            <span class="
