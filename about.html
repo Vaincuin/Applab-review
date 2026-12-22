@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Learn about AppLab — our mission, target audience, free AI builder courses, community hubs, and team.">
+    <meta name="description" content="Learn about AppLab — our mission, target audience, free AI builder courses, community hubs, and project team.">
     <meta property="og:title" content="About Us | AppLab">
     <meta property="og:description" content="A global AI thinktank and builder community helping creators design, prototype, and launch AI apps.">
     <meta property="og:type" content="website">
@@ -44,6 +44,18 @@
             padding-left: 1.2rem;
             margin-top: 0.4rem;
         }
+        .role-badge {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #111417;
+            background-color: var(--lab-green, #00EFBC);
+            padding: 0.2rem 0.6rem;
+            border-radius: 99px;
+            margin-bottom: 0.65rem;
+        }
         .cta-band {
             background-color: var(--bg-surface, #ffffff);
             border: 1px solid var(--border-color, #dfe4ea);
@@ -75,7 +87,7 @@
                 <li><a href="about.html" class="active" aria-current="page">About</a></li>
                 <li><a href="events.html">Events</a></li>
                 <li><a href="courses.html">Courses</a></li>
-                <li><a href="[INSERT DISCORD INVITE]" target="_blank" rel="noopener" class="btn-primary">Join Discord</a></li>
+                <li><a href="https://discord.com" target="_blank" rel="noopener" class="btn-primary">Join Discord</a></li>
                 <li>
                     <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">Dark Mode</button>
                 </li>
@@ -118,18 +130,28 @@
         </section>
 
         <section aria-labelledby="team-heading">
-            <h2 id="team-heading">Team &amp; Hubs</h2>
-            <p class="section-intro">Our core hubs connect builders in <strong>Szczecin</strong>, <strong>Warszawa</strong>, and online worldwide.</p>
+            <h2 id="team-heading">Project Team &amp; Hubs</h2>
+            <p class="section-intro">AppLab is built and maintained by our core project team, connecting builders in <strong>Szczecin</strong>, <strong>Warszawa</strong>, and online worldwide.</p>
             <div class="about-grid">
                 <article class="about-card">
-                    <h2>[INSERT NAME / HANDLE]</h2>
-                    <p><strong>Role:</strong> Project Lead &amp; Frontend Design</p>
-                    <p>[INSERT SHORT 1–2 SENTENCE BIO]</p>
+                    <span class="role-badge">Project Lead</span>
+                    <h2>Nikola Ignasiak</h2>
+                    <p><strong>Role:</strong> Project Coordination, UI/UX &amp; Frontend Development</p>
+                    <p>Leads overall project direction, visual consistency, course library architecture, and quality assurance across the AppLab website.</p>
                 </article>
+
                 <article class="about-card">
-                    <h2>[INSERT NAME / HANDLE]</h2>
-                    <p><strong>Role:</strong> Content, Courses &amp; Community</p>
-                    <p>[INSERT SHORT 1–2 SENTENCE BIO]</p>
+                    <span class="role-badge">Team Member</span>
+                    <h2>Maksymilian Idzikowski</h2>
+                    <p><strong>Role:</strong> Web Development &amp; Interactive Features</p>
+                    <p>Contributes to site functionality, responsive layout implementation, event planning tools, and cross-browser testing.</p>
+                </article>
+
+                <article class="about-card">
+                    <span class="role-badge">Team Member</span>
+                    <h2>Noel Czech</h2>
+                    <p><strong>Role:</strong> Content, Research &amp; Community</p>
+                    <p>Supports educational module planning, copywriting, accessibility reviews, and community hub organization.</p>
                 </article>
             </div>
         </section>
@@ -186,3 +208,4 @@
     <script src="site-ui.js"></script>
 </body>
 </html>
+<!-- KONIEC PLIKU ABOUT.HTML -->
