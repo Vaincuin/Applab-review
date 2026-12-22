@@ -14,6 +14,42 @@
             color: var(--lab-green) !important;
             border: 1.5px solid var(--lab-green) !important;
         }
+        /* Course Card Thumbnails (16:9 flush top edge) */
+        .course-card {
+            padding: 0 !important;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .course-thumb {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background-color: #1D1D1D;
+            border-bottom: 2px solid rgba(0, 239, 188, 0.35);
+            flex-shrink: 0;
+        }
+        .course-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+        .course-card:hover .course-thumb img {
+            transform: scale(1.04);
+        }
+        .course-card.is-completed .course-thumb {
+            border-bottom-color: var(--lab-green);
+        }
+        .course-card-body {
+            padding: 1.5rem 1.75rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+        /* Modal Styling */
         .modal-overlay {
             position: fixed; inset: 0;
             background-color: rgba(18, 20, 23, 0.72);
@@ -86,107 +122,132 @@
 
             <div class="courses-container" id="coursesGrid">
                 <article class="course-card" data-id="mod-01" data-level="beginner">
-                    <div class="card-top">
-                        <div class="card-badges">
-                            <span class="badge">Module 01 &bull; Free</span>
-                            <span class="level-tag">Beginner</span>
-                        </div>
-                        <h3>Intro to AI APIs</h3>
-                        <p>Learn how to connect a basic webpage to modern text and image AI models step by step—no prior backend experience needed.</p>
-                        <ul class="course-meta">
-                            <li><strong>Duration:</strong> ~2 hrs</li>
-                            <li><strong>Format:</strong> 4 Lessons &bull; Self-paced</li>
-                            <li><strong>Outcome:</strong> Build a live AI text responder</li>
-                        </ul>
+                    <div class="course-thumb">
+                        <img src="images/course-01-api.jpg" alt="Intro to AI APIs — neural hub connected to API cables and code windows" loading="lazy">
                     </div>
-                    <div class="card-actions">
-                        <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-01">View Syllabus</button>
-                        <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-01">Mark Complete</button>
-                        <a href="https://discord.com" target="_blank" rel="noopener" class="btn-text">Ask Mentors on Discord &rarr;</a>
+                    <div class="course-card-body">
+                        <div class="card-top">
+                            <div class="card-badges">
+                                <span class="badge">Module 01 &bull; Free</span>
+                                <span class="level-tag">Beginner</span>
+                            </div>
+                            <h3>Intro to AI APIs</h3>
+                            <p>Learn how to connect a basic webpage to modern text and image AI models step by step—no prior backend experience needed.</p>
+                            <ul class="course-meta">
+                                <li><strong>Duration:</strong> ~2 hrs</li>
+                                <li><strong>Format:</strong> 4 Lessons &bull; Self-paced</li>
+                                <li><strong>Outcome:</strong> Build a live AI text responder</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-01">View Syllabus</button>
+                            <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-01">Mark Complete</button>
+                            <a href="https://discord.com" target="_blank" rel="noopener" class="btn-text">Ask Mentors on Discord &rarr;</a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="course-card" data-id="mod-02" data-level="beginner">
-                    <div class="card-top">
-                        <div class="card-badges">
-                            <span class="badge">Module 02 &bull; Free</span>
-                            <span class="level-tag">Beginner</span>
-                        </div>
-                        <h3>Prompt Engineering for Apps</h3>
-                        <p>Discover practical rules for writing reliable instructions so your AI app returns structured, accurate answers every time.</p>
-                        <ul class="course-meta">
-                            <li><strong>Duration:</strong> ~2.5 hrs</li>
-                            <li><strong>Format:</strong> 5 Lessons &bull; Self-paced</li>
-                            <li><strong>Outcome:</strong> Design reusable prompt templates</li>
-                        </ul>
+                    <div class="course-thumb">
+                        <img src="images/course-02-prompt.jpg" alt="Prompt Engineering for Apps — prompt dialog transforming inputs into structured JSON blocks" loading="lazy">
                     </div>
-                    <div class="card-actions">
-                        <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-02">View Syllabus</button>
-                        <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-02">Mark Complete</button>
-                        <a href="https://discord.com" target="_blank" rel="noopener" class="btn-text">Ask Mentors on Discord &rarr;</a>
+                    <div class="course-card-body">
+                        <div class="card-top">
+                            <div class="card-badges">
+                                <span class="badge">Module 02 &bull; Free</span>
+                                <span class="level-tag">Beginner</span>
+                            </div>
+                            <h3>Prompt Engineering for Apps</h3>
+                            <p>Discover practical rules for writing reliable instructions so your AI app returns structured, accurate answers every time.</p>
+                            <ul class="course-meta">
+                                <li><strong>Duration:</strong> ~2.5 hrs</li>
+                                <li><strong>Format:</strong> 5 Lessons &bull; Self-paced</li>
+                                <li><strong>Outcome:</strong> Design reusable prompt templates</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-02">View Syllabus</button>
+                            <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-02">Mark Complete</button>
+                            <a href="https://discord.com" target="_blank" rel="noopener" class="btn-text">Ask Mentors on Discord &rarr;</a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="course-card" data-id="mod-03" data-level="beginner">
-                    <div class="card-top">
-                        <div class="card-badges">
-                            <span class="badge">Module 03 &bull; Free</span>
-                            <span class="level-tag">Beginner</span>
-                        </div>
-                        <h3>Rapid Prototyping &amp; Launch</h3>
-                        <p>Turn your AI idea into a testable prototype, gather peer feedback, and publish it online for real users.</p>
-                        <ul class="course-meta">
-                            <li><strong>Duration:</strong> ~3 hrs</li>
-                            <li><strong>Format:</strong> 4 Lessons &bull; Self-paced</li>
-                            <li><strong>Outcome:</strong> Ship a public demo app</li>
-                        </ul>
+                    <div class="course-thumb">
+                        <img src="images/course-03-launch.jpg" alt="Rapid Prototyping & Launch — rocket launching from a browser wireframe" loading="lazy">
                     </div>
-                    <div class="card-actions">
-                        <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-03">View Syllabus</button>
-                        <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-03">Mark Complete</button>
-                        <a href="https://discord.com" target="_blank" rel="noopener" class="btn-text">Ask Mentors on Discord &rarr;</a>
+                    <div class="course-card-body">
+                        <div class="card-top">
+                            <div class="card-badges">
+                                <span class="badge">Module 03 &bull; Free</span>
+                                <span class="level-tag">Beginner</span>
+                            </div>
+                            <h3>Rapid Prototyping &amp; Launch</h3>
+                            <p>Turn your AI idea into a testable prototype, gather peer feedback, and publish it online for real users.</p>
+                            <ul class="course-meta">
+                                <li><strong>Duration:</strong> ~3 hrs</li>
+                                <li><strong>Format:</strong> 4 Lessons &bull; Self-paced</li>
+                                <li><strong>Outcome:</strong> Ship a public demo app</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-03">View Syllabus</button>
+                            <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-03">Mark Complete</button>
+                            <a href="https://discord.com" target="_blank" rel="noopener" class="btn-text">Ask Mentors on Discord &rarr;</a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="course-card" data-id="mod-04" data-level="intermediate">
-                    <div class="card-top">
-                        <div class="card-badges">
-                            <span class="badge">Module 04 &bull; Free</span>
-                            <span class="level-tag">Intermediate</span>
-                        </div>
-                        <h3>UI/UX for AI Interfaces</h3>
-                        <p>Design clear loading states, streaming responses, error recovery, and accessible layouts specifically for AI-driven tools.</p>
-                        <ul class="course-meta">
-                            <li><strong>Duration:</strong> ~3 hrs</li>
-                            <li><strong>Format:</strong> 4 Lessons &bull; Self-paced</li>
-                            <li><strong>Outcome:</strong> WCAG-compliant AI interface kit</li>
-                        </ul>
+                    <div class="course-thumb">
+                        <img src="images/course-04-uiux.jpg" alt="UI/UX for AI Interfaces — layered dashboard wireframe with chat stream and cursor" loading="lazy">
                     </div>
-                    <div class="card-actions">
-                        <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-04">View Syllabus</button>
-                        <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-04">Mark Complete</button>
-                        <a href="https://discord.com" target="_blank" rel="noopener" class="btn-text">Ask Mentors on Discord &rarr;</a>
+                    <div class="course-card-body">
+                        <div class="card-top">
+                            <div class="card-badges">
+                                <span class="badge">Module 04 &bull; Free</span>
+                                <span class="level-tag">Intermediate</span>
+                            </div>
+                            <h3>UI/UX for AI Interfaces</h3>
+                            <p>Design clear loading states, streaming responses, error recovery, and accessible layouts specifically for AI-driven tools.</p>
+                            <ul class="course-meta">
+                                <li><strong>Duration:</strong> ~3 hrs</li>
+                                <li><strong>Format:</strong> 4 Lessons &bull; Self-paced</li>
+                                <li><strong>Outcome:</strong> WCAG-compliant AI interface kit</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-04">View Syllabus</button>
+                            <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-04">Mark Complete</button>
+                            <a href="https://discord.com" target="_blank" rel="noopener" class="btn-text">Ask Mentors on Discord &rarr;</a>
+                        </div>
                     </div>
                 </article>
 
                 <article class="course-card" data-id="mod-05" data-level="intermediate">
-                    <div class="card-top">
-                        <div class="card-badges">
-                            <span class="badge">Module 05 &bull; Free</span>
-                            <span class="level-tag">Intermediate</span>
-                        </div>
-                        <h3>RAG &amp; Document Search</h3>
-                        <p>Connect your app to PDFs, notes, and custom knowledge bases so AI answers stay grounded in your own verified sources.</p>
-                        <ul class="course-meta">
-                            <li><strong>Duration:</strong> ~4 hrs</li>
-                            <li><strong>Format:</strong> 5 Lessons &bull; Self-paced</li>
-                            <li><strong>Outcome:</strong> Build a Q&amp;A docs assistant</li>
-                        </ul>
+                    <div class="course-thumb">
+                        <img src="images/course-05-rag.jpg" alt="RAG & Document Search — documents linked to magnifying glass and indexed databases" loading="lazy">
                     </div>
-                    <div class="card-actions">
-                        <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-05">View Syllabus</button>
-                        <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-05">Mark Complete</button>
-                        <a href="https://discord.com" target="_blank" rel="noopener" class="btn-text">Ask Mentors on Discord &rarr;</a>
+                    <div class="course-card-body">
+                        <div class="card-top">
+                            <div class="card-badges">
+                                <span class="badge">Module 05 &bull; Free</span>
+                                <span class="level-tag">Intermediate</span>
+                            </div>
+                            <h3>RAG &amp; Document Search</h3>
+                            <p>Connect your app to PDFs, notes, and custom knowledge bases so AI answers stay grounded in your own verified sources.</p>
+                            <ul class="course-meta">
+                                <li><strong>Duration:</strong> ~4 hrs</li>
+                                <li><strong>Format:</strong> 5 Lessons &bull; Self-paced</li>
+                                <li><strong>Outcome:</strong> Build a Q&amp;A docs assistant</li>
+                            </ul>
+                        </div>
+                        <div class="card-actions">
+                            <button type="button" class="btn-primary btn-sm view-syllabus-btn" data-id="mod-05">View Syllabus</button>
+                            <button type="button" class="btn-secondary btn-sm mark-complete-btn" data-id="mod-05">Mark Complete</button>
+                            <a href="https://discord.com" target="_blank" rel="noopener" class="btn-text">Ask Mentors on Discord &rarr;</a>
+                        </div>
                     </div>
                 </article>
             </div>
