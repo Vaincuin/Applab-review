@@ -1177,19 +1177,18 @@ html body footer .footer-list li {
 }
 
 /* Rozłożenie linków w środkowej kolumnie na 2 zwarte kolumny */
-html body footer .footer-col:nth-child(2) .footer-list {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(110px, max-content)) !important;
-    column-gap: 1.5rem !important;
-    row-gap: 0.25rem !important;
-}
-
 html body footer .footer-bottom {
-    margin: 0.5rem 0 0 0 !important;
+    max-width: 1180px !important;
+    width: 100% !important;
+    margin: 0.75rem auto 0 auto !important;
     padding: 0.65rem 0 0 0 !important;
+    text-align: center !important;
     font-size: 0.85rem !important;
 }
 
+html body footer .footer-bottom p {
+    margin: 0 auto !important;
+    text-align: center !important;
 html body footer .footer-bottom p {
     margin: 0 !important;
 }
