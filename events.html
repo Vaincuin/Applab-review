@@ -1,240 +1,329 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Upcoming local and online AI app builder events hosted by AppLab members.">
-    <title>Events | AppLab</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Upcoming local and online AI app builder events hosted by AppLab members.">
+<title>Events | AppLab</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <nav aria-label="Main Navigation">
-            <a href="index.html" class="logo-link">
-                <img src="images/logo.png" alt="AppLab Logo" class="site-logo">
-                <span class="logo-text">AppLab</span>
-            </a>
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="events.html" class="active" aria-current="page">Events</a></li>
-                <li><a href="courses.html">Courses</a></li>
-                <li><a href="https://discord.com/invite/5Q9fGedd" target="_blank" rel="noopener" class="btn-primary">Join Discord</a></li>
-                <li>
-                    <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">
-                        Dark Mode
-                    </button>
-                </li>
-            </ul>
-        </nav>
-    </header>
-
-    <main>
-        <section>
-            <h2>Upcoming Community Events</h2>
-            <p class="section-intro">Join a meetup near you or submit your own local session below. All community events are free to attend.</p>
-            
-            <div class="calendar-placeholder" id="event-list">
-                <div class="event-item">
-                    <h3>AI Model Showcase (Global Online)</h3>
-                    <p><strong>Date:</strong> 2026-12-20 &bull; <strong>Location:</strong> Online (Discord Stage) &bull; <strong>Host:</strong> AppLab Core Team</p>
-                    <p class="event-desc">Live demos of member-built AI apps followed by open Q&amp;A on prompt workflows and API costs.</p>
-                </div>
-                <div class="event-item">
-                    <h3>Local AI Builder Meetup — Szczecin</h3>
-                    <p><strong>Date:</strong> 2026-12-28 &bull; <strong>Location:</strong> Szczecin &bull; <strong>Host:</strong> Community Chapter</p>
-                    <p class="event-desc">Hands-on evening coding session at Technopark Pomerania for beginners building their first AI prototype.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="submit-event" class="centered-section">
-            <h2>Host a Local Event</h2>
-            <div class="info-banner centered-box">
-                <p><strong>Hosting Rules:</strong> Events must focus on building apps with AI, remain free for AppLab members, and list a valid city from our Polish/Online chapter list. Submitting adds your event to the board and downloads a CSV backup record.</p>
-            </div>
-            
-            <form id="eventForm" class="lab-form centered-box">
-                <label for="organizer">Organizer Name *</label>
-                <input type="text" id="organizer" name="organizer" required minlength="2" placeholder="e.g., Jan Kowalski">
-
-                <label for="email">Contact Email *</label>
-                <input type="email" id="email" name="email" required placeholder="e.g., jan.kowalski@applab.club">
-
-                <label for="title">Event Title *</label>
-                <input type="text" id="title" name="title" required minlength="3" placeholder="e.g., Warsztaty AI Prompting">
-
-                <label for="description">Event Description *</label>
-                <textarea id="description" name="description" rows="4" required minlength="10" placeholder="Describe the topic, target skill level, venue details, and what participants should bring..."></textarea>
-
-                <label for="city">City / Location (Polish Spelling) *</label>
-                <input list="supported-cities" id="city" name="city" required placeholder="Wybierz lub wpisz miasto (np. Warszawa, Kraków, Łódź)">
-                <datalist id="supported-cities">
-                    <option value="Warszawa">
-                    <option value="Kraków">
-                    <option value="Łódź">
-                    <option value="Wrocław">
-                    <option value="Poznań">
-                    <option value="Gdańsk">
-                    <option value="Szczecin">
-                    <option value="Bydgoszcz">
-                    <option value="Lublin">
-                    <option value="Białystok">
-                    <option value="Katowice">
-                    <option value="Gdynia">
-                    <option value="Częstochowa">
-                    <option value="Radom">
-                    <option value="Toruń">
-                    <option value="Rzeszów">
-                    <option value="Kielce">
-                    <option value="Gliwice">
-                    <option value="Olsztyn">
-                    <option value="Bielsko-Biała">
-                    <option value="Online">
-                </datalist>
-                <small id="cityError" class="field-error" aria-live="polite"></small>
-
-                <label for="date">Event Date *</label>
-                <input type="date" id="date" name="date" required>
-                <small id="dateError" class="field-error" aria-live="polite"></small>
-
-                <button type="submit" class="btn-primary">Submit Event &amp; Download CSV</button>
-            </form>
-
-            <div id="statusMessage" class="status-banner centered-box" role="status" aria-live="polite" hidden></div>
-        </section>
-    </main>
-
+<header>
+<nav aria-label="Main Navigation">
+<a href="index.html" class="logo-link">
+<img src="images/logo.png" alt="AppLab Logo" class="site-logo">
+<span class="logo-text">AppLab</span>
+</a>
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="events.html" class="active" aria-current="page">Events</a></li>
+<li><a href="courses.html">Courses</a></li>
+<li><a href="https://discord.com" target="_blank" rel="noopener" class="btn-primary">Join Discord</a></li>
+<li>
+<button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">
+                       Dark Mode
+</button>
+</li>
+</ul>
+</nav>
+</header>
+<main>
+<section>
+<h2>Upcoming Community Events</h2>
+<p class="section-intro">Join a meetup near you or submit your own local session below. All community events are free to attend.</p>
+<div class="calendar-placeholder" id="event-list">
+<div class="event-item">
+<div class="event-header">
+<h3>AI Model Showcase (Global Online)</h3>
+<button type="button" class="btn-primary btn-sm join-event-btn" data-event="AI Model Showcase (Global Online) — 2026-12-26, 18:00–20:00">Sign In to Event</button>
+</div>
+<p><strong>Date:</strong> 2026-12-26 &bull; <strong>Time:</strong> 18:00–20:00 &bull; <strong>Location:</strong> Online (Discord Stage) &bull; <strong>Host:</strong> AppLab Core Team</p>
+<p class="event-desc">Live demos of member-built AI apps followed by open Q&amp;A on prompt workflows and API costs.</p>
+</div>
+<div class="event-item">
+<div class="event-header">
+<h3>Local AI Builder Meetup — Szczecin</h3>
+<button type="button" class="btn-primary btn-sm join-event-btn" data-event="Local AI Builder Meetup — Szczecin — 2026-12-28, 17:30–19:30">Sign In to Event</button>
+</div>
+<p><strong>Date:</strong> 2026-12-28 &bull; <strong>Time:</strong> 17:30–19:30 &bull; <strong>Location:</strong> Szczecin &bull; <strong>Host:</strong> Community Chapter</p>
+<p class="event-desc">Hands-on evening coding session at Technopark Pomerania for beginners building their first AI prototype.</p>
+</div>
+</div>
+</section>
+<section id="submit-event" class="centered-section">
+<h2>Host a Local Event</h2>
+<div class="info-banner centered-box">
+<p><strong>Hosting Rules:</strong> Events must focus on building apps with AI, remain free for AppLab members, and list a valid city from our Polish/Online chapter list. Submitting adds your event to the board and downloads a CSV backup record.</p>
+</div>
+<form id="eventForm" class="lab-form centered-box">
+<label for="organizer">Organizer Name *</label>
+<input type="text" id="organizer" name="organizer" required minlength="2" placeholder="e.g., Jan Kowalski">
+<label for="email">Contact Email *</label>
+<input type="email" id="email" name="email" required placeholder="e.g., jan.kowalski@applab.club">
+<label for="title">Event Title *</label>
+<input type="text" id="title" name="title" required minlength="3" placeholder="e.g., AI Prompting Workshop">
+<label for="description">Event Description *</label>
+<textarea id="description" name="description" rows="4" required minlength="10" placeholder="Describe the topic, target skill level, venue details, and what participants should bring..."></textarea>
+<label for="city">City / Location (Polish Spelling) *</label>
+<input list="supported-cities" id="city" name="city" required placeholder="Select or type a city (e.g., Warszawa, Kraków, Łódź)">
+<datalist id="supported-cities">
+<option value="Warszawa">
+<option value="Kraków">
+<option value="Łódź">
+<option value="Wrocław">
+<option value="Poznań">
+<option value="Gdańsk">
+<option value="Szczecin">
+<option value="Bydgoszcz">
+<option value="Lublin">
+<option value="Białystok">
+<option value="Katowice">
+<option value="Gdynia">
+<option value="Częstochowa">
+<option value="Radom">
+<option value="Toruń">
+<option value="Rzeszów">
+<option value="Kielce">
+<option value="Gliwice">
+<option value="Olsztyn">
+<option value="Bielsko-Biała">
+<option value="Online">
+</datalist>
+<small id="cityError" class="field-error" aria-live="polite"></small>
+<label for="date">Event Date *</label>
+<input type="date" id="date" name="date" required>
+<small id="dateError" class="field-error" aria-live="polite"></small>
+<div class="time-row">
+<div class="time-col">
+<label for="startTime">Start Time *</label>
+<input type="time" id="startTime" name="startTime" required value="18:00">
+</div>
+<div class="time-col">
+<label for="endTime">End Time *</label>
+<input type="time" id="endTime" name="endTime" required value="20:00">
+</div>
+</div>
+<small id="timeError" class="field-error" aria-live="polite"></small>
+<button type="submit" class="btn-primary">Submit Event &amp; Download CSV</button>
+</form>
+<div id="statusMessage" class="status-banner centered-box" role="status" aria-live="polite" hidden></div>
+</section>
+</main>
+<!-- Sign In to Event Modal -->
+<div id="signupModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+<div class="modal-card">
+<div class="modal-header">
+<h2 id="modalTitle">Sign In to Event</h2>
+<button type="button" id="closeModalBtn" class="modal-close" aria-label="Close registration form">&times;</button>
+</div>
+<p id="modalEventName" class="modal-subtitle"></p>
+<form id="signupForm" class="lab-form modal-form">
+<input type="hidden" id="selectedEvent">
+<label for="attendeeName">Full Name *</label>
+<input type="text" id="attendeeName" name="attendeeName" required minlength="2" placeholder="e.g., Anna Nowak">
+<label for="attendeeEmail">Email Address *</label>
+<input type="email" id="attendeeEmail" name="attendeeEmail" required placeholder="e.g., anna.nowak@applab.club">
+<label for="attendeeLevel">Experience Level *</label>
+<select id="attendeeLevel" name="attendeeLevel" required>
+<option value="Beginner">Beginner (just starting with AI apps)</option>
+<option value="Intermediate">Intermediate (built a few prototypes)</option>
+<option value="Advanced">Advanced (production AI experience)</option>
+</select>
+<label for="attendeeNote">Questions or Topics (Optional)</label>
+<textarea id="attendeeNote" name="attendeeNote" rows="2" placeholder="Anything you would like to ask or work on during the session..."></textarea>
+<button type="submit" class="btn-primary">Confirm Registration</button>
+</form>
+<div id="signupStatus" class="status-banner" role="status" aria-live="polite" hidden></div>
+</div>
+</div>
 <footer>
-        <div class="footer-grid">
-            <div class="footer-col">
-                <h3>About AppLab</h3>
-                <p>AppLab is a global AI thinktank and builder community where creators, designers, and developers collaborate to design, prototype, and launch artificial intelligence applications.</p>
-            </div>
-
-            <div class="footer-col">
-                <h3>Navigation &amp; Legal</h3>
-                <ul class="footer-list">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="events.html">Events &amp; Meetups</a></li>
-                    <li><a href="courses.html">Course Library</a></li>
-                    <li><a href="privacy.html">Privacy Policy</a></li>
-                    <li><a href="terms.html">Terms of Service</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-col">
-                <h3>Contact &amp; Community</h3>
-                <ul class="footer-list">
-                    <li>Email: <a href="mailto:hello@applab.club">hello@applab.club</a></li>
-                    <li>Phone: <a href="tel:+48910004210">+48 91 000 42 10</a></li>
-                    <li>Discord: <a href="https://discord.com/invite/5Q9fGedd" target="_blank" rel="noopener">discord.gg/applab</a></li>
-                    <li>Hubs: Szczecin, Warszawa &amp; Global Online</li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <p>&copy; 2026 AppLab (applab.club). All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="theme.js"></script>
-    <script>
-        const allowedCities = [
-            "Warszawa", "Kraków", "Łódź", "Wrocław", "Poznań",
-            "Gdańsk", "Szczecin", "Bydgoszcz", "Lublin", "Białystok",
-            "Katowice", "Gdynia", "Częstochowa", "Radom", "Toruń",
-            "Rzeszów", "Kielce", "Gliwice", "Olsztyn", "Bielsko-Biała",
-            "Online"
-        ];
-
-        // Block selecting past dates in the date picker
-        const dateInput = document.getElementById('date');
-        function getTodayISO() {
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            return `${year}-${month}-${day}`;
-        }
-        dateInput.min = getTodayISO();
-
-        document.getElementById('eventForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            const organizer = document.getElementById('organizer').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const title = document.getElementById('title').value.trim();
-            const description = document.getElementById('description').value.trim();
-            const cityInput = document.getElementById('city');
-            const city = cityInput.value.trim();
-            const date = dateInput.value;
-
-            const cityError = document.getElementById('cityError');
-            const dateError = document.getElementById('dateError');
-            const statusBox = document.getElementById('statusMessage');
-
-            // Validate Polish city spelling against supported list
-            const matchedCity = allowedCities.find(c => c.toLowerCase() === city.toLowerCase());
-            if (!matchedCity) {
-                cityError.textContent = "Wybierz miasto z listy z poprawną polską pisownią (np. Warszawa, Kraków, Łódź, Szczecin lub Online).";
-                cityInput.focus();
-                return;
-            }
-            cityError.textContent = "";
-
-            // Validate that date is today or in the future
-            const today = getTodayISO();
-            if (!date || date < today) {
-                dateError.textContent = "Nie można wybrać przeszłej daty. Wybierz dzisiejszą lub przyszłą datę wydarzenia.";
-                dateInput.focus();
-                return;
-            }
-            dateError.textContent = "";
-
-            // Escape double quotes safely for CSV
-            const esc = (val) => `"${val.replace(/"/g, '""')}"`;
-            const headers = "Organizer,Email,Event Title,Description,City,Date";
-            const row = [esc(organizer), esc(email), esc(title), esc(description), esc(matchedCity), esc(date)].join(",");
-            
-            // UTF-8 BOM (\uFEFF) preserves Polish diacritics in Excel
-            const csvBlob = new Blob(["\uFEFF" + headers + "\n" + row], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(csvBlob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "applab_event_record.csv";
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            URL.revokeObjectURL(url);
-
-            // Append new event visually to the list
-            const eventList = document.getElementById('event-list');
-            const newItem = document.createElement('div');
-            newItem.className = 'event-item';
-
-            const heading = document.createElement('h3');
-            heading.textContent = `${title} — ${matchedCity}`;
-
-            const details = document.createElement('p');
-            details.innerHTML = `<strong>Date:</strong> ${date} &bull; <strong>Location:</strong> ${matchedCity} &bull; <strong>Host:</strong> ${organizer}`;
-
-            const descEl = document.createElement('p');
-            descEl.className = 'event-desc';
-            descEl.textContent = description;
-
-            newItem.appendChild(heading);
-            newItem.appendChild(details);
-            newItem.appendChild(descEl);
-            eventList.appendChild(newItem);
-
-            // Show confirmation banner
-            statusBox.hidden = false;
-            statusBox.innerHTML = `<strong>Event Successfully Submitted!</strong> "${title}" in ${matchedCity} (${date}) has been added to the list above, and <code>applab_event_record.csv</code> has been downloaded.`;
-            
-            this.reset();
-            dateInput.min = getTodayISO();
-        });
-    </script>
+<div class="footer-grid">
+<div class="footer-col">
+<h3>About AppLab</h3>
+<p>AppLab is a global AI thinktank and builder community where creators, designers, and developers collaborate to design, prototype, and launch artificial intelligence applications.</p>
+</div>
+<div class="footer-col">
+<h3>Navigation &amp; Legal</h3>
+<ul class="footer-list">
+<li><a href="index.html">Home</a></li>
+<li><a href="events.html">Events &amp; Meetups</a></li>
+<li><a href="courses.html">Course Library</a></li>
+<li><a href="privacy.html">Privacy Policy</a></li>
+<li><a href="terms.html">Terms of Service</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h3>Contact &amp; Community</h3>
+<ul class="footer-list">
+<li>Email: <a href="mailto:hello@applab.club">hello@applab.club</a></li>
+<li>Phone: <a href="tel:+48910004210">+48 91 000 42 10</a></li>
+<li>Discord: <a href="https://discord.com" target="_blank" rel="noopener">discord.gg/applab</a></li>
+<li>Hubs: Szczecin, Warszawa &amp; Global Online</li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>&copy; 2026 AppLab (applab.club). All rights reserved.</p>
+</div>
+</footer>
+<script src="theme.js"></script>
+<script>
+       const allowedCities = [
+           "Warszawa", "Kraków", "Łódź", "Wrocław", "Poznań",
+           "Gdańsk", "Szczecin", "Bydgoszcz", "Lublin", "Białystok",
+           "Katowice", "Gdynia", "Częstochowa", "Radom", "Toruń",
+           "Rzeszów", "Kielce", "Gliwice", "Olsztyn", "Bielsko-Biała",
+           "Online"
+       ];
+       const dateInput = document.getElementById('date');
+       function getTodayISO() {
+           const now = new Date();
+           const year = now.getFullYear();
+           const month = String(now.getMonth() + 1).padStart(2, '0');
+           const day = String(now.getDate()).padStart(2, '0');
+           return `${year}-${month}-${day}`;
+       }
+       dateInput.min = getTodayISO();
+       // Modal Sign-In Logic
+       const modal = document.getElementById('signupModal');
+       const closeModalBtn = document.getElementById('closeModalBtn');
+       const modalEventName = document.getElementById('modalEventName');
+       const selectedEventInput = document.getElementById('selectedEvent');
+       const signupForm = document.getElementById('signupForm');
+       const signupStatus = document.getElementById('signupStatus');
+       let activeJoinBtn = null;
+       function openSignupModal(btn) {
+           activeJoinBtn = btn;
+           const eventLabel = btn.getAttribute('data-event');
+           modalEventName.textContent = eventLabel;
+           selectedEventInput.value = eventLabel;
+           signupStatus.hidden = true;
+           signupForm.hidden = false;
+           signupForm.reset();
+           modal.hidden = false;
+           document.getElementById('attendeeName').focus();
+       }
+       function closeSignupModal() {
+           modal.hidden = true;
+       }
+       document.getElementById('event-list').addEventListener('click', function(e) {
+           const btn = e.target.closest('.join-event-btn');
+           if (btn && !btn.disabled) {
+               openSignupModal(btn);
+           }
+       });
+       closeModalBtn.addEventListener('click', closeSignupModal);
+       modal.addEventListener('click', function(e) {
+           if (e.target === modal) closeSignupModal();
+       });
+       document.addEventListener('keydown', function(e) {
+           if (e.key === 'Escape' && !modal.hidden) closeSignupModal();
+       });
+       signupForm.addEventListener('submit', function(e) {
+           e.preventDefault();
+           const name = document.getElementById('attendeeName').value.trim();
+           const email = document.getElementById('attendeeEmail').value.trim();
+           const level = document.getElementById('attendeeLevel').value;
+           const note = document.getElementById('attendeeNote').value.trim();
+           const eventName = selectedEventInput.value;
+           const esc = (val) => `"${val.replace(/"/g, '""')}"`;
+           const headers = "Event,Full Name,Email,Experience Level,Note";
+           const row = [esc(eventName), esc(name), esc(email), esc(level), esc(note)].join(",");
+           const csvBlob = new Blob(["\uFEFF" + headers + "\n" + row], { type: "text/csv;charset=utf-8;" });
+           const url = URL.createObjectURL(csvBlob);
+           const link = document.createElement("a");
+           link.href = url;
+           link.download = "applab_registration.csv";
+           document.body.appendChild(link);
+           link.click();
+           document.body.removeChild(link);
+           URL.revokeObjectURL(url);
+           if (activeJoinBtn) {
+               activeJoinBtn.textContent = "Registered ✓";
+               activeJoinBtn.disabled = true;
+               activeJoinBtn.classList.add('btn-registered');
+           }
+           signupForm.hidden = true;
+           signupStatus.hidden = false;
+           signupStatus.innerHTML = `<strong>You're signed in, ${name}!</strong> We saved your spot for <em>${eventName}</em> and downloaded your confirmation (<code>applab_registration.csv</code>).`;
+       });
+       // Host a Local Event Logic (with Time Range)
+       document.getElementById('eventForm').addEventListener('submit', function(e) {
+           e.preventDefault();
+           const organizer = document.getElementById('organizer').value.trim();
+           const email = document.getElementById('email').value.trim();
+           const title = document.getElementById('title').value.trim();
+           const description = document.getElementById('description').value.trim();
+           const cityInput = document.getElementById('city');
+           const city = cityInput.value.trim();
+           const date = dateInput.value;
+           const startTime = document.getElementById('startTime').value;
+           const endTime = document.getElementById('endTime').value;
+           const cityError = document.getElementById('cityError');
+           const dateError = document.getElementById('dateError');
+           const timeError = document.getElementById('timeError');
+           const statusBox = document.getElementById('statusMessage');
+           const matchedCity = allowedCities.find(c => c.toLowerCase() === city.toLowerCase());
+           if (!matchedCity) {
+               cityError.textContent = "Please select a supported city from the list using Polish spelling (e.g., Warszawa, Kraków, Łódź, Szczecin, or Online).";
+               cityInput.focus();
+               return;
+           }
+           cityError.textContent = "";
+           const today = getTodayISO();
+           if (!date || date < today) {
+               dateError.textContent = "Past dates cannot be selected. Please choose today or a future date.";
+               dateInput.focus();
+               return;
+           }
+           dateError.textContent = "";
+           if (!startTime || !endTime || endTime <= startTime) {
+               timeError.textContent = "End time must be later than start time.";
+               document.getElementById('endTime').focus();
+               return;
+           }
+           timeError.textContent = "";
+           const timeRange = `${startTime}–${endTime}`;
+           const esc = (val) => `"${val.replace(/"/g, '""')}"`;
+           const headers = "Organizer,Email,Event Title,Description,City,Date,Time";
+           const row = [esc(organizer), esc(email), esc(title), esc(description), esc(matchedCity), esc(date), esc(timeRange)].join(",");
+           const csvBlob = new Blob(["\uFEFF" + headers + "\n" + row], { type: "text/csv;charset=utf-8;" });
+           const url = URL.createObjectURL(csvBlob);
+           const link = document.createElement("a");
+           link.href = url;
+           link.download = "applab_event_record.csv";
+           document.body.appendChild(link);
+           link.click();
+           document.body.removeChild(link);
+           URL.revokeObjectURL(url);
+           const eventList = document.getElementById('event-list');
+           const newItem = document.createElement('div');
+           newItem.className = 'event-item';
+           const headerDiv = document.createElement('div');
+           headerDiv.className = 'event-header';
+           const heading = document.createElement('h3');
+           heading.textContent = `${title} — ${matchedCity}`;
+           const joinBtn = document.createElement('button');
+           joinBtn.type = 'button';
+           joinBtn.className = 'btn-primary btn-sm join-event-btn';
+           joinBtn.textContent = 'Sign In to Event';
+           joinBtn.setAttribute('data-event', `${title} — ${matchedCity} — ${date}, ${timeRange}`);
+           headerDiv.appendChild(heading);
+           headerDiv.appendChild(joinBtn);
+           const details = document.createElement('p');
+           details.innerHTML = `<strong>Date:</strong> ${date} &bull; <strong>Time:</strong> ${timeRange} &bull; <strong>Location:</strong> ${matchedCity} &bull; <strong>Host:</strong> ${organizer}`;
+           const descEl = document.createElement('p');
+           descEl.className = 'event-desc';
+           descEl.textContent = description;
+           newItem.appendChild(headerDiv);
+           newItem.appendChild(details);
+           newItem.appendChild(descEl);
+           eventList.appendChild(newItem);
+           statusBox.hidden = false;
+           statusBox.innerHTML = `<strong>Event Successfully Submitted!</strong> "${title}" in ${matchedCity} (${date}, ${timeRange}) has been added to the list above, and <code>applab_event_record.csv</code> has been downloaded.`;
+           this.reset();
+           dateInput.min = getTodayISO();
+       });
+</script>
 </body>
 </html>
